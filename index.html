@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xuetao Cai, a physics undergraduate at the University of Waterloo. Academic projects, laboratory experience, and technical skills.">
+  <title>Xuetao Cai | Physics Portfolio</title>
+  <style>
+    :root { color-scheme: light; --paper: #f8f8f4; --ink: #1b2824; --muted: #4d5c56; --accent: #14634f; --line: #cbd3cb; --serif: "Palatino Linotype", Palatino, Georgia, serif; --sans: "Segoe UI", system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 var(--sans); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .15em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.12; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(100% - 3rem, 67rem); margin-inline: auto; }
+    .skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); background: var(--paper); padding: .45rem .75rem; }
+    .skip:focus { transform: none; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .7rem 2rem; padding-block: 1.15rem; }
+    .name-link { font-weight: 650; color: var(--ink); text-decoration: none; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.3rem; }
+    #language-control { padding: .25rem .65rem; border: 1px solid var(--line); border-radius: .3rem; font-size: .87rem; text-decoration: none; }
+    #language-control:hover { border-color: var(--accent); text-decoration: underline; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+    nav a { display: inline-block; padding-block: .18rem; font-size: .92rem; }
+    .intro { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2.5rem, 6vw, 4.8rem); }
+    h1 { font-size: clamp(3.25rem, 8vw, 6.4rem); letter-spacing: -.06em; }
+    .role { color: var(--accent); font-weight: 650; margin-bottom: .6rem; }
+    html[lang="zh-Hans"] h2 { font-family: "Microsoft YaHei", "PingFang SC", var(--sans); letter-spacing: 0; }
+    .summary { margin-top: 1.2rem; max-width: 55ch; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--muted); }
+    section { border-top: 1px solid var(--line); padding-block: 2.25rem; display: grid; grid-template-columns: minmax(12rem, .86fr) minmax(0, 2.25fr); gap: 1rem 2rem; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.14rem; line-height: 1.35; }
+    article + article { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+    .meta { color: var(--accent); font-size: .87rem; margin-block: .24rem .53rem; }
+    .description { color: var(--muted); max-width: 68ch; }
+    dl { margin: 0; }
+    dl div + div { margin-top: .7rem; }
+    dt { font-weight: 650; }
+    dd { color: var(--muted); margin: 0; }
+    footer { border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 42rem) {
+      .wrap { width: calc(100% - 2rem); }
+      section { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding-block: 1.7rem; }
+    }
+    @media print {
+      body { background: white; }
+      .wrap { width: 100%; }
+      header, footer, .skip { display: none; }
+      .intro, section { padding-block: .8rem; }
+      h1 { font-size: 34pt; }
+      h2 { font-size: 17pt; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="name-link" href="#top">Xuetao Cai</a>
+      <div class="header-controls">
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#education" data-zh="教育背景">Education</a></li>
+            <li><a href="#projects" data-zh="项目">Projects</a></li>
+            <li><a href="#experience" data-zh="学术经历">Experience</a></li>
+            <li><a href="#work" data-zh="工作经历">Work</a></li>
+            <li><a href="#publications" data-zh="发表成果">Publications</a></li>
+            <li><a href="#skills" data-zh="技能">Skills</a></li>
+          </ul>
+        </nav>
+        <a id="language-control" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <p class="role" data-zh="滑铁卢大学 · 荣誉物理学本科生">Honours Physics undergraduate · University of Waterloo</p>
+      <h1>Xuetao Cai</h1>
+      <p class="summary" data-zh="我对观测天文学和实验物理感兴趣，尤其关注如何用光谱和测量数据检验物理模型。">I’m interested in observational astronomy and experimental physics, especially how spectra and measurements can be used to test physical models.</p>
+    </div>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title" data-zh="教育背景">Education</h2>
+      <div>
+        <h3 data-zh="滑铁卢大学">University of Waterloo</h3>
+        <p class="meta" data-zh="荣誉物理学 · 2023 年 9 月至今 · 安大略省滑铁卢">Honours Physics · September 2023–present · Waterloo, Ontario</p>
+        <p class="description" data-zh="相关课程包括几何光学与物理光学、波动与电磁学、行星科学、基础测量实验和中级物理实验。">Selected coursework: geometrical and physical optics, waves and electromagnetism, planetary science, introductory measurement, and intermediate physics laboratory.</p>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-zh="项目">Projects</h2>
+      <div>
+        <article>
+          <h3 data-zh="用 JWST 研究系外行星大气">Exoplanet Atmospheres with JWST</h3>
+          <p class="meta" data-zh="PHYS 275 小组课程项目提案 · 2026 年秋季">PHYS 275 group project proposal · Fall 2026</p>
+          <p class="description" data-zh="我们的小组项目探讨透射光谱与热辐射可以揭示哪些系外行星大气特征。针对 K2-18 b，提案计划估算大气标高，并比较不同平均分子量假设下的透射信号强度。提案还计划用黑体模型估算热辐射信号，并与已发表的 TRAPPIST-1 c 测量结果对比。">Our project explores what transmission spectroscopy and thermal emission can reveal about exoplanet atmospheres. For K2-18 b, the proposed analysis estimates atmospheric scale height and tests how assumptions about molecular weight affect the size of a transmission signal. The proposal also outlines a blackbody model to compare with published thermal-emission measurements of TRAPPIST-1 c.</p>
+        </article>
+        <article>
+          <h3 data-zh="管内声学共振">Acoustic Resonance in a Tube</h3>
+          <p class="meta" data-zh="PHYS 260A 小组实验 · 2026 年 11 月">PHYS 260A group experiment · November 2026</p>
+          <p class="description" data-zh="我们测量了管口处于不同条件下的共振响应，并用傅里叶频谱识别共振峰。用泡沫覆盖管口后，峰值更难辨认，频率的估计不确定度由 ±3 Hz 增至 ±25 Hz。">Our team measured resonance peaks under different tube-end conditions and used Fourier spectra to identify the peaks. With a foam-covered end, the peaks were harder to distinguish and the estimated frequency uncertainty increased from ±3 Hz to ±25 Hz.</p>
+        </article>
+      </div>
+    </section>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-zh="学术经历">Academic Experience</h2>
+      <div>
+        <h3 data-zh="实验物理训练">Experimental physics laboratory</h3>
+        <p class="meta" data-zh="滑铁卢大学 · PHYS 260A">University of Waterloo · PHYS 260A</p>
+        <p class="description" data-zh="通过课程实验，我练习了示波器测量、频率扫描和不确定度分析。我也修完了科学交流课程，课程侧重物理科学领域的表达。">Course laboratories have given me practice with oscilloscope measurements, frequency sweeps, and uncertainty analysis. I also completed Communication in the Sciences, with a focus on the physical sciences.</p>
+      </div>
+    </section>
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title" data-zh="工作经历">Work Experience</h2>
+      <p class="description" data-zh="暂无公开的工作经历条目。">Work experience entries are not listed at this time.</p>
+    </section>
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title" data-zh="发表成果">Publications</h2>
+      <p class="description" data-zh="暂无公开的发表成果条目。">Publication entries are not listed at this time.</p>
+    </section>
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-zh="技术技能">Technical Skills</h2>
+      <dl>
+        <div><dt data-zh="数据分析">Data analysis</dt><dd data-zh="Python 基础编程，包括函数、循环、列表和字典。在课程和实验分析中使用 NumPy、Matplotlib 和 Excel。">Foundational Python programming, including functions, loops, lists, and dictionaries. NumPy, Matplotlib, and Excel for coursework and laboratory analysis.</dd></div>
+        <div><dt data-zh="实验方法">Laboratory methods</dt><dd data-zh="示波器测量、频率扫描、傅里叶频谱和测量不确定度分析">Oscilloscope measurements, frequency sweeps, Fourier spectra, and measurement uncertainty</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Xuetao Cai</span>
+    <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
+  </footer>
+  <script>
+    const languageControl = document.querySelector('#language-control');
+    const sectionsNav = document.querySelector('nav');
+    const description = document.querySelector('meta[name="description"]');
+    const englishDescription = description.content;
+    const englishTitle = document.title;
+    const copy = [...document.querySelectorAll('[data-zh]')].map(element => ({
+      element, english: element.textContent, chinese: element.dataset.zh
+    }));
+
+    function applyLanguage() {
+      const address = new URL(window.location.href);
+      const chinese = address.searchParams.get('lang') === 'zh';
+      document.documentElement.lang = chinese ? 'zh-Hans' : 'en';
+      document.title = chinese ? 'Xuetao Cai | 物理学个人主页' : englishTitle;
+      description.content = chinese
+        ? 'Xuetao Cai 的个人主页，介绍滑铁卢大学荣誉物理学本科阶段的课程项目、实验经历和技能。'
+        : englishDescription;
+      for (const entry of copy) {
+        entry.element.textContent = chinese ? entry.chinese : entry.english;
+      }
+      sectionsNav.setAttribute('aria-label', chinese ? '网站栏目' : 'Sections');
+      languageControl.textContent = chinese ? 'English' : '中文';
+      languageControl.lang = chinese ? 'en' : 'zh-Hans';
+      languageControl.hreflang = languageControl.lang;
+      address.searchParams.set('lang', chinese ? 'en' : 'zh');
+      languageControl.href = address.search + address.hash;
+    }
+
+    languageControl.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = new URL(languageControl.href);
+      destination.hash = window.location.hash;
+      try {
+        window.history.pushState(null, '', destination);
+      } catch {
+        window.location.assign(destination);
+        return;
+      }
+      applyLanguage();
+    });
+    window.addEventListener('popstate', applyLanguage);
+    window.addEventListener('hashchange', applyLanguage);
+    applyLanguage();
+  </script>
+</body>
+</html>
