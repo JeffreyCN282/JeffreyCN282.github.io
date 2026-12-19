@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xuetao Cai, a physics undergraduate at the University of Waterloo. Academic projects, laboratory experience, and technical skills.">
+  <title>Xuetao Cai | Projects</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="name-link" href="index.html" aria-label="Xuetao Cai"><svg viewBox="0 0 84 60" aria-hidden="true"><text x="15" y="43" fill="currentColor" font-family="Georgia" font-size="39">XC</text><g transform="rotate(-23 42 30)" stroke="currentColor"><ellipse cx="42" cy="30" rx="43" ry="11" fill="none"/><circle cx="73" cy="22.5" r="2" fill="currentColor"/></g></svg></a>
+      <div class="header-controls">
+        <nav id="nav" aria-label="Sections">
+          <ul><li><a href="index.html" data-zh="首页">Home</a></li><li><a href="resume.html" data-zh="简历">Résumé</a></li><li><a href="projects.html" data-zh="项目" aria-current="page">Projects</a></li><li><a href="oss.html" data-zh="开源贡献">Open source</a></li></ul>
+        </nav><button id="theme" aria-label="Toggle theme / 切换主题"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+        <a id="language-control" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu / 菜单">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap heading"><a class="role" href="https://github.com/JeffreyCN282">Xuetao Cai · GitHub ↗</a><h1 data-zh="项目">Projects</h1></div><section id="quantlab"><h2 data-zh="QuantLab">QuantLab</h2><div><h3 data-zh="量化研究与模拟交易">Quantitative research &amp; paper trading</h3><small>Python · SQLite · WebSocket</small><p data-zh="QuantLab 是一个多资产量化研究平台，使用公开行情测试交易策略。平台模拟订单成交，用 SQLite 记录持仓，并分别管理现货和永续合约账户。">QuantLab is a multi-asset research platform for testing trading strategies against public market data. It simulates orders and tracks positions in SQLite, keeping spot and perpetual futures accounts separate.</p><p data-zh="仪表板展示组合敞口、已实现与未实现盈亏。研究回放使用独立账本，测试不会改变模拟组合的持仓记录。">The dashboard compares portfolio exposure and realized and unrealized profit and loss. Research replays run in a separate ledger so a test leaves the simulated portfolio intact.</p></div></section><section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-zh="物理项目">Physics projects</h2>
+      <div>
+        <details><summary><span class="project" data-zh="用 JWST 研究系外行星大气">Exoplanet Atmospheres with JWST</span><span class="meta" data-zh="PHYS 275 小组课程项目提案 · 2026 年秋季">PHYS 275 group project proposal · Fall 2026</span></summary>
+          <p class="description" data-zh="我们的小组项目探讨透射光谱与热辐射可以揭示哪些系外行星大气特征。针对 K2-18 b，提案计划估算大气标高，并比较不同平均分子量假设下的透射信号强度。提案还计划用黑体模型估算热辐射信号，并与已发表的 TRAPPIST-1 c 测量结果对比。">Our project explores what transmission spectroscopy and thermal emission can reveal about exoplanet atmospheres. For K2-18 b, the proposed analysis estimates atmospheric scale height and tests how assumptions about molecular weight affect the size of a transmission signal. The proposal also outlines a blackbody model to compare with published thermal-emission measurements of TRAPPIST-1 c.</p>
+        </details>
+        <details><summary><span class="project" data-zh="管内声学共振">Acoustic Resonance in a Tube</span><span class="meta" data-zh="PHYS 260A 小组实验 · 2026 年 11 月">PHYS 260A group experiment · November 2026</span></summary>
+          <p class="description" data-zh="我们测量了管口处于不同条件下的共振响应，并用傅里叶频谱识别共振峰。用泡沫覆盖管口后，峰值更难辨认，频率的估计不确定度由 ±3 Hz 增至 ±25 Hz。">Our team measured resonance peaks under different tube-end conditions and used Fourier spectra to identify the peaks. With a foam-covered end, the peaks were harder to distinguish and the estimated frequency uncertainty increased from ±3 Hz to ±25 Hz.</p>
+        </details>
+      </div>
+    </section></main>
+  <footer class="wrap">
+    <div class="contact"><a href="https://www.linkedin.com/in/cai-xuetao-b62b77389/">LinkedIn ↗</a><a href="https://github.com/JeffreyCN282">GitHub ↗</a></div>
+    <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
+  </footer>
+  <script>
+    const languageControl = document.querySelector('#language-control');
+    const sectionsNav = document.querySelector('nav');
+    const description = document.querySelector('meta[name="description"]');
+    const englishDescription = description.content;
+    const englishTitle = document.title;
+    const copy = [...document.querySelectorAll('[data-zh]')].map(element => ({
+      element, english: element.textContent, chinese: element.dataset.zh
+    }));
+
+    function applyLanguage() {
+      const address = new URL(window.location.href);
+      const chinese = address.searchParams.get('lang') === 'zh';
+      document.documentElement.lang = chinese ? 'zh-Hans' : 'en';
+      document.title = chinese ? 'Xuetao Cai | 项目' : englishTitle;
+      description.content = chinese
+        ? 'Xuetao Cai 的个人主页，介绍滑铁卢大学荣誉物理学本科阶段的课程项目、实验经历和技能。'
+        : englishDescription;
+      for (const entry of copy) {
+        entry.element.textContent = chinese ? entry.chinese : entry.english;
+      }
+      document.querySelectorAll('a[href*=".html"]').forEach(a=>{
+        const url=new URL(a.href)
+        if(chinese) url.searchParams.set('lang','zh')
+        else url.searchParams.delete('lang')
+        a.href=url.href
+      })
+      sectionsNav.setAttribute('aria-label', chinese ? '网站栏目' : 'Sections');
+      languageControl.textContent = chinese ? 'English' : '中文';
+      languageControl.lang = chinese ? 'en' : 'zh-Hans';
+      languageControl.hreflang = languageControl.lang;
+      address.searchParams.set('lang', chinese ? 'en' : 'zh');
+      languageControl.href = address.search + address.hash;
+    }
+
+    languageControl.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = new URL(languageControl.href);
+      destination.hash = window.location.hash;
+      try {
+        window.history.pushState(null, '', destination);
+      } catch {
+        window.location.assign(destination);
+        return;
+      }
+      applyLanguage();
+    });
+    window.addEventListener('popstate', applyLanguage);
+    window.addEventListener('hashchange', applyLanguage);
+    applyLanguage();
+  </script>
+<script src="ui.js?v=3"></script></body>
+</html>

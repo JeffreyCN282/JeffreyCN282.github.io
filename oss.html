@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xuetao Cai, a physics undergraduate at the University of Waterloo. Academic projects, laboratory experience, and technical skills.">
+  <title>Xuetao Cai | Open source</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="name-link" href="index.html" aria-label="Xuetao Cai"><svg viewBox="0 0 84 60" aria-hidden="true"><text x="15" y="43" fill="currentColor" font-family="Georgia" font-size="39">XC</text><g transform="rotate(-23 42 30)" stroke="currentColor"><ellipse cx="42" cy="30" rx="43" ry="11" fill="none"/><circle cx="73" cy="22.5" r="2" fill="currentColor"/></g></svg></a>
+      <div class="header-controls">
+        <nav id="nav" aria-label="Sections">
+          <ul><li><a href="index.html" data-zh="首页">Home</a></li><li><a href="resume.html" data-zh="简历">Résumé</a></li><li><a href="projects.html" data-zh="项目">Projects</a></li><li><a href="oss.html" data-zh="开源贡献" aria-current="page">Open source</a></li></ul>
+        </nav><button id="theme" aria-label="Toggle theme / 切换主题"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+        <a id="language-control" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu / 菜单">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="wrap heading"><a class="role" href="https://github.com/JeffreyCN282">Xuetao Cai · GitHub ↗</a><h1 data-zh="开源贡献">Open source</h1><p data-zh="我向 PyTorch 和 Dask 提交了四个文档改进 PR，涉及张量维度、存储配置和数据分区。">I submitted four documentation pull requests to PyTorch and Dask, covering tensor dimensions, storage configuration and data partitioning.</p></div><section id="pytorch"><h2 data-zh="PyTorch">PyTorch</h2><div><a class="pr" href="https://github.com/pytorch/pytorch/pull/207043"><small>#207043 · <span data-zh="已提交">Submitted</span> ↗</small><span data-zh="说明 FakeTensor 实现中的张量形状检查">Explain shape checks in FakeTensor implementations</span></a><a class="pr" href="https://github.com/pytorch/pytorch/pull/207042"><small>#207042 · <span data-zh="已提交">Submitted</span> ↗</small><span data-zh="明确 LSTM 门控方程中各项的维度">Clarify the dimensions in LSTM gate equations</span></a></div></section><section id="dask"><h2 data-zh="Dask">Dask</h2><div><a class="pr" href="https://github.com/dask/dask/pull/12814"><small>#12814 · <span data-zh="已提交">Submitted</span> ↗</small><span data-zh="补充 s3fs 的 profile 存储选项说明">Document the s3fs profile storage option</span></a><a class="pr" href="https://github.com/dask/dask/pull/12813"><small>#12813 · <span data-zh="已提交">Submitted</span> ↗</small><span data-zh="说明 set_index 在何时计算分区边界">Clarify when set_index computes divisions</span></a></div></section></main>
+  <footer class="wrap">
+    <div class="contact"><a href="https://www.linkedin.com/in/cai-xuetao-b62b77389/">LinkedIn ↗</a><a href="https://github.com/JeffreyCN282">GitHub ↗</a></div>
+    <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
+  </footer>
+  <script>
+    const languageControl = document.querySelector('#language-control');
+    const sectionsNav = document.querySelector('nav');
+    const description = document.querySelector('meta[name="description"]');
+    const englishDescription = description.content;
+    const englishTitle = document.title;
+    const copy = [...document.querySelectorAll('[data-zh]')].map(element => ({
+      element, english: element.textContent, chinese: element.dataset.zh
+    }));
+
+    function applyLanguage() {
+      const address = new URL(window.location.href);
+      const chinese = address.searchParams.get('lang') === 'zh';
+      document.documentElement.lang = chinese ? 'zh-Hans' : 'en';
+      document.title = chinese ? 'Xuetao Cai | 开源贡献' : englishTitle;
+      description.content = chinese
+        ? 'Xuetao Cai 的个人主页，介绍滑铁卢大学荣誉物理学本科阶段的课程项目、实验经历和技能。'
+        : englishDescription;
+      for (const entry of copy) {
+        entry.element.textContent = chinese ? entry.chinese : entry.english;
+      }
+      document.querySelectorAll('a[href*=".html"]').forEach(a=>{
+        const url=new URL(a.href)
+        if(chinese) url.searchParams.set('lang','zh')
+        else url.searchParams.delete('lang')
+        a.href=url.href
+      })
+      sectionsNav.setAttribute('aria-label', chinese ? '网站栏目' : 'Sections');
+      languageControl.textContent = chinese ? 'English' : '中文';
+      languageControl.lang = chinese ? 'en' : 'zh-Hans';
+      languageControl.hreflang = languageControl.lang;
+      address.searchParams.set('lang', chinese ? 'en' : 'zh');
+      languageControl.href = address.search + address.hash;
+    }
+
+    languageControl.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = new URL(languageControl.href);
+      destination.hash = window.location.hash;
+      try {
+        window.history.pushState(null, '', destination);
+      } catch {
+        window.location.assign(destination);
+        return;
+      }
+      applyLanguage();
+    });
+    window.addEventListener('popstate', applyLanguage);
+    window.addEventListener('hashchange', applyLanguage);
+    applyLanguage();
+  </script>
+<script src="ui.js?v=3"></script></body>
+</html>

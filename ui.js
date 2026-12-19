@@ -24,7 +24,7 @@ function scrollScene(){
     item.style.setProperty('--progress',(reduced.matches?1:Math.min(1,Math.max(0,(innerHeight*.87-box.top)/box.height)))*100+'%')
   }
   const t=reduced.matches?0:Math.min(1,scrollY/innerHeight)
-  document.querySelector('#sky').style.transform='translateY('+t*10+'%) scale('+(1+t*.13)+')'
+  if(document.querySelector('#sky')) document.querySelector('#sky').style.transform='translateY('+t*10+'%) scale('+(1+t*.13)+')'
 }
 addEventListener('scroll',scrollScene,{passive:true})
 addEventListener('resize',scrollScene)
@@ -37,7 +37,7 @@ if ('IntersectionObserver' in window) {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue
       reveal.unobserve(target)
-      if (reduced.matches || document.querySelector('#pause').getAttribute('aria-pressed') === 'true') continue
+      if (reduced.matches || document.querySelector('#pause')?.getAttribute('aria-pressed') === 'true') continue
       target.classList.add('arriving')
       target.addEventListener('animationend', event => {
         if (event.target === target.lastElementChild) target.classList.remove('arriving')
@@ -46,3 +46,4 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin: '0px 0px -32px'})
   document.querySelectorAll('main section').forEach(section => reveal.observe(section))
 }
+
