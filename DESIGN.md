@@ -1,0 +1,2 @@
+# Physics portfolio
+Obsidian #090a0e and champagne #e5c58d. Ivory #faf7ef and bronze #795422. Georgia titles, system sans copy. Full viewport hero with original XC orbit mark, bilingual introduction and procedural rotating sphere. Two-column reading layout becomes a single column with drawer navigation on phones. Motion 5/10. Reduced motion freezes the sky and disables scrolling and disclosure transitions. Standard mobile 4G goals LCP 2.5 s, CLS 0.1, INP 200 ms, initial compressed JS under 170 KB.

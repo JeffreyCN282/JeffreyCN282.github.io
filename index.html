@@ -5,122 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Xuetao Cai, a physics undergraduate at the University of Waterloo. Academic projects, laboratory experience, and technical skills.">
   <title>Xuetao Cai | Physics Portfolio</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f6f7f2;
-      --surface: #fff;
-      --ink: #172e27;
-      --muted: #465a51;
-      --accent: #17614e;
-      --line: #d8e1d9;
-      --serif: "Palatino Linotype", Palatino, Georgia, serif;
-      --sans: "Segoe UI", system-ui, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 1.5rem; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 var(--sans); }
-    a { color: var(--accent); text-underline-offset: .23em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.12; }
-    h1, h2, h3, p { margin: 0; }
-    html[lang="zh-Hans"] h2 { font-family: "Microsoft YaHei", "PingFang SC", var(--sans); letter-spacing: 0; }
-
-    .wrap { width: min(100% - 3rem, 69rem); margin-inline: auto; }
-    .skip { position: absolute; z-index: 2; top: .5rem; left: .75rem; transform: translateY(-200%); background: var(--surface); padding: .45rem .75rem; }
-    .skip:focus { transform: none; }
-    header { border-bottom: 1px solid var(--line); background: var(--surface); }
-    .header-inner, .header-controls { display: flex; flex-wrap: wrap; align-items: center; }
-    .header-inner { justify-content: space-between; gap: .5rem 2rem; padding-block: .95rem; }
-    .header-controls { gap: .45rem 1.25rem; }
-    .name-link { font-weight: 700; color: var(--ink); text-decoration: none; }
-    nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1rem; list-style: none; margin: 0; padding: 0; }
-    nav a { display: inline-block; padding-block: .25rem; color: var(--muted); font-size: .9rem; text-decoration: none; }
-    nav a:hover { color: var(--accent); text-decoration: underline; }
-    #language-control { display: inline-flex; align-items: center; justify-content: center; min-height: 2.35rem; padding: .26rem .9rem; border: 1px solid #c7dcd1; border-radius: 2rem; color: var(--accent); background: #e8f2ec; font-size: .88rem; font-weight: 650; text-decoration: none; }
-    #language-control:hover { background: #d8eae0; border-color: var(--accent); }
-
-    .intro {
-      display: grid;
-      align-content: center;
-      min-height: 22rem;
-      margin-block: 2rem .9rem;
-      padding: clamp(2rem, 6vw, 4.6rem);
-      border-radius: 1.35rem;
-      color: #f7faf4;
-      background: linear-gradient(112deg, #142e28 12%, #1a4336 66%, #245545);
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .intro::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background:
-        radial-gradient(circle at 83% 46%, #d9efe4 0 2px, transparent 3px),
-        radial-gradient(circle at 91% 23%, #c0e0ca 0 1px, transparent 2px),
-        radial-gradient(circle at 74% 72%, #9bc8b1 0 1px, transparent 2px),
-        repeating-radial-gradient(circle at 83% 46%, transparent 0 39px, rgb(204 239 219 / .16) 40px 41px, transparent 42px 54px);
-      mask-image: linear-gradient(90deg, transparent 55%, #000 76%);
-      pointer-events: none;
-    }
-    .role { color: #c0e2d3; font-size: .94rem; font-weight: 650; margin-bottom: .65rem; }
-    h1 { font-size: clamp(3rem, 7vw, 5.95rem); letter-spacing: -.06em; }
-    .summary { margin-top: 1.15rem; max-width: 49ch; font-size: clamp(1.05rem, 2vw, 1.23rem); color: #e0ebe5; }
-
-    section { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.9fr); gap: 1rem 2.5rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
-    #education { border-top: 0; }
-    h2 { font-size: clamp(1.65rem, 3.5vw, 2.35rem); letter-spacing: -.035em; }
-    h2::before { content: ""; display: block; width: 1.6rem; height: 2px; margin-bottom: .65rem; background: #74a58f; }
-    h3 { font-size: 1.15rem; line-height: 1.35; }
-    .meta { color: var(--accent); font-size: .85rem; font-weight: 600; margin-block: .35rem .65rem; }
-    .description { color: var(--muted); max-width: 68ch; }
-    #projects > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    #projects article { padding: 1.3rem 1.4rem 1.45rem; border: 1px solid var(--line); border-top: 3px solid #72a890; border-radius: .9rem; background: var(--surface); box-shadow: 0 4px 16px rgb(23 46 39 / .04); }
-    dl { margin: 0; }
-    dl div + div { margin-top: .8rem; }
-    dt { font-weight: 650; }
-    dd { color: var(--muted); margin: 0; }
-    footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-
-    @media (max-width: 56rem) {
-      #projects > div { grid-template-columns: minmax(0, 1fr); }
-      .intro::before { opacity: .7; mask-image: linear-gradient(90deg, transparent 64%, #000 96%); }
-    }
-    @media (max-width: 42rem) {
-      .wrap { width: calc(100% - 2rem); }
-      .header-inner { padding-block: .7rem; }
-      .header-controls { gap: .4rem .7rem; }
-      nav ul { column-gap: .75rem; }
-      nav a { min-height: 2rem; }
-      .intro { min-height: 17rem; margin-top: 1.15rem; padding: 1.65rem; border-radius: 1rem; }
-      h1 { font-size: clamp(2.5rem, 10vw, 3.75rem); }
-      section { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding-block: 1.65rem; }
-      #projects article { padding: 1.05rem 1.15rem; }
-    }
-    @media print {
-      body { background: #fff; }
-      .wrap { width: 100%; }
-      header, footer, .skip, .intro::before, h2::before { display: none; }
-      .intro { display: block; min-height: 0; margin: 0; padding: .8rem 0; color: var(--ink); background: none; }
-      .role, .summary { color: var(--ink); }
-      section { padding-block: .8rem; }
-      h1 { font-size: 34pt; }
-      h2 { font-size: 17pt; }
-      #projects > div { display: block; }
-      #projects article { padding: .6rem 0; border: 0; box-shadow: none; break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
   <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
   <header>
     <div class="wrap header-inner">
-      <a class="name-link" href="#top">Xuetao Cai</a>
+      <a class="name-link" href="#top" aria-label="Xuetao Cai"><svg viewBox="0 0 84 60" aria-hidden="true"><text x="15" y="43" fill="currentColor" font-family="Georgia" font-size="39">XC</text><g transform="rotate(-23 42 30)" stroke="currentColor"><ellipse cx="42" cy="30" rx="43" ry="11" fill="none"/><circle cx="73" cy="22.5" r="2" fill="currentColor"/></g></svg></a>
       <div class="header-controls">
-        <nav aria-label="Sections">
+        <nav id="nav" aria-label="Sections">
           <ul>
             <li><a href="#education" data-zh="教育背景">Education</a></li>
             <li><a href="#projects" data-zh="项目">Projects</a></li>
@@ -129,45 +22,42 @@
             <li><a href="#publications" data-zh="发表成果">Publications</a></li>
             <li><a href="#skills" data-zh="技能">Skills</a></li>
           </ul>
-        </nav>
-        <a id="language-control" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        </nav><button id="theme" aria-label="Toggle theme / 切换主题"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+        <a id="language-control" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu / 菜单">☰</button>
       </div>
     </div>
   </header>
-  <main id="main" class="wrap">
-    <div class="intro">
+  <main id="main">
+    <div class="intro"><div id="sky" aria-hidden="true"><canvas id="stars"></canvas><div id="world"><canvas id="planet"></canvas></div></div><div class="wrap copy">
       <p class="role" data-zh="滑铁卢大学 · 荣誉物理学本科生">Honours Physics undergraduate · University of Waterloo</p>
       <h1>Xuetao Cai</h1>
       <p class="summary" data-zh="我对观测天文学和实验物理感兴趣，尤其关注如何用光谱和测量数据检验物理模型。">I’m interested in observational astronomy and experimental physics, especially how spectra and measurements can be used to test physical models.</p>
-    </div>
+      <a class="explore" href="#projects"><span data-zh="浏览项目">Explore projects</span> ↘</a>
+    </div><button id="pause" aria-label="Pause animation / 暂停动画" aria-pressed="false">Ⅱ</button><a href="#education" class="scroll" aria-label="Education / 教育背景">↓</a></div>
     <section id="education" aria-labelledby="education-title">
       <h2 id="education-title" data-zh="教育背景">Education</h2>
       <div>
         <h3 data-zh="滑铁卢大学">University of Waterloo</h3>
-        <p class="meta" data-zh="荣誉物理学 · 2023 年 9 月至今 · 安大略省滑铁卢">Honours Physics · September 2023–present · Waterloo, Ontario</p>
+        <span class="meta" data-zh="荣誉物理学 · 2023 年 9 月至今 · 安大略省滑铁卢">Honours Physics · September 2023–present · Waterloo, Ontario</span>
         <p class="description" data-zh="相关课程包括几何光学与物理光学、波动与电磁学、行星科学、基础测量实验和中级物理实验。">Selected coursework: geometrical and physical optics, waves and electromagnetism, planetary science, introductory measurement, and intermediate physics laboratory.</p>
       </div>
     </section>
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title" data-zh="项目">Projects</h2>
       <div>
-        <article>
-          <h3 data-zh="用 JWST 研究系外行星大气">Exoplanet Atmospheres with JWST</h3>
-          <p class="meta" data-zh="PHYS 275 小组课程项目提案 · 2026 年秋季">PHYS 275 group project proposal · Fall 2026</p>
+        <details><summary><span class="project" data-zh="用 JWST 研究系外行星大气">Exoplanet Atmospheres with JWST</span><span class="meta" data-zh="PHYS 275 小组课程项目提案 · 2026 年秋季">PHYS 275 group project proposal · Fall 2026</span></summary>
           <p class="description" data-zh="我们的小组项目探讨透射光谱与热辐射可以揭示哪些系外行星大气特征。针对 K2-18 b，提案计划估算大气标高，并比较不同平均分子量假设下的透射信号强度。提案还计划用黑体模型估算热辐射信号，并与已发表的 TRAPPIST-1 c 测量结果对比。">Our project explores what transmission spectroscopy and thermal emission can reveal about exoplanet atmospheres. For K2-18 b, the proposed analysis estimates atmospheric scale height and tests how assumptions about molecular weight affect the size of a transmission signal. The proposal also outlines a blackbody model to compare with published thermal-emission measurements of TRAPPIST-1 c.</p>
-        </article>
-        <article>
-          <h3 data-zh="管内声学共振">Acoustic Resonance in a Tube</h3>
-          <p class="meta" data-zh="PHYS 260A 小组实验 · 2026 年 11 月">PHYS 260A group experiment · November 2026</p>
+        </details>
+        <details><summary><span class="project" data-zh="管内声学共振">Acoustic Resonance in a Tube</span><span class="meta" data-zh="PHYS 260A 小组实验 · 2026 年 11 月">PHYS 260A group experiment · November 2026</span></summary>
           <p class="description" data-zh="我们测量了管口处于不同条件下的共振响应，并用傅里叶频谱识别共振峰。用泡沫覆盖管口后，峰值更难辨认，频率的估计不确定度由 ±3 Hz 增至 ±25 Hz。">Our team measured resonance peaks under different tube-end conditions and used Fourier spectra to identify the peaks. With a foam-covered end, the peaks were harder to distinguish and the estimated frequency uncertainty increased from ±3 Hz to ±25 Hz.</p>
-        </article>
+        </details>
       </div>
     </section>
     <section id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title" data-zh="学术经历">Academic Experience</h2>
       <div>
         <h3 data-zh="实验物理训练">Experimental physics laboratory</h3>
-        <p class="meta" data-zh="滑铁卢大学 · PHYS 260A">University of Waterloo · PHYS 260A</p>
+        <span class="meta" data-zh="滑铁卢大学 · PHYS 260A">University of Waterloo · PHYS 260A</span>
         <p class="description" data-zh="通过课程实验，我练习了示波器测量、频率扫描和不确定度分析。我也修完了科学交流课程，课程侧重物理科学领域的表达。">Course laboratories have given me practice with oscilloscope measurements, frequency sweeps, and uncertainty analysis. I also completed Communication in the Sciences, with a focus on the physical sciences.</p>
       </div>
     </section>
@@ -237,5 +127,5 @@
     window.addEventListener('hashchange', applyLanguage);
     applyLanguage();
   </script>
-</body>
+<script src="ui.js"></script><script defer src="sky.js"></script></body>
 </html>
