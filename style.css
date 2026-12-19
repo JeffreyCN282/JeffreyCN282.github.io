@@ -63,3 +63,14 @@ h1{font-size:15vw;margin:12px 0}.explore{margin-top:8px}
 #pause{position:absolute;right:6%;bottom:20px;color:var(--gold);width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){#pause{display:none}}
 @media(max-width:760px){#world{bottom:-2%}}
+
+@media (prefers-reduced-motion: no-preference) {
+  section.arriving:not(:focus-within) > * {
+    animation: rise-in 540ms cubic-bezier(.22,.75,.25,1) backwards;
+  }
+  section.arriving > :last-child { animation-delay: 80ms }
+}
+@keyframes rise-in {
+  from { opacity: .12; transform: translateY(18px) }
+  to { opacity: 1; transform: translateY(0) }
+}
