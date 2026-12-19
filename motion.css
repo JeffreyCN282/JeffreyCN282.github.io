@@ -1,0 +1,30 @@
+@media screen and (prefers-reduced-motion:no-preference) {
+  header {view-transition-name: masthead}
+  ::view-transition-old(root){animation:depart .24s ease-in both}
+  ::view-transition-new(root){animation:arrive .44s .05s cubic-bezier(.22,.7,.23,1) both}
+  ::view-transition-group(masthead){animation-duration:.28s}
+  .heading > * {animation:heading-in .58s cubic-bezier(.2,.7,.2,1) backwards}
+  .heading h1 {animation-delay:.07s}
+  .heading p,.heading .contact,.heading button {animation-delay:.15s}
+  .arriving .pr,.arriving details,.arriving dl div {animation:heading-in .5s .12s backwards}
+  .arriving .pr+.pr,.arriving details+details,.arriving dl div+div {animation-delay:.22s}
+  .pr,summary,.explore,.contact a {transition:translate .26s ease,color .26s ease}
+  .pr:is(:hover,:focus-visible),summary:is(:hover,:focus-visible){translate:5px 0}
+  .explore:hover,.contact a:hover {translate:0 -2px}
+  nav a {position:relative}
+  nav a:after {content:'';position:absolute;inset:auto 0 -6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  nav a:hover:after,nav a[aria-current]:after {transform:scaleX(1)}
+  #planet{animation:drift 16s ease-in-out infinite;will-change:transform}
+}
+@keyframes depart {to{opacity:0;transform:translateY(-10px)}}
+@keyframes arrive {from{opacity:0;transform:translateY(14px)}}
+@keyframes heading-in {from{opacity:.12;translate:0 14px}}
+@keyframes drift {
+  0%,100%{transform:translate(0,0) rotate(0)}
+  45%{transform:translate(-.65%,-1.25%) rotate(-1.35deg)}
+  78%{transform:translate(.25%,-.45%) rotate(.45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+#world:has(#planet[width]){background:transparent}
