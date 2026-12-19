@@ -52,13 +52,15 @@ for(let k=0;k<n*n;k++){
 const globe=document.createElement('canvas')
 globe.width=globe.height=n
 const g=globe.getContext('2d'),rim=pixels.slice()
-function ring(front){
+function ring(front,phase){
   ctx.save();ctx.rotate(-.35)
   for(const r of [.65,.745]){
     ctx.beginPath();ctx.ellipse(0,0,n*r,n*r*.27,0,front?0:PI,front?PI:2*PI)
     ctx.strokeStyle=r>.7?'#c7954c99':'#ebc68cbb';ctx.lineWidth=n/900;ctx.stroke()
     if(front){
-      ctx.beginPath();ctx.arc(n*r*.5,n*r*.234,n*.005,0,PI*2)
+      const angle=PI/3+(r>.7?1:-1)*.85*sin(phase/50)
+      ctx.shadowColor='#ffca75';ctx.shadowBlur=n*.012
+      ctx.beginPath();ctx.arc(n*r*cos(angle),n*r*.27*sin(angle),n*.006,0,PI*2)
       ctx.fillStyle='#ffda94';ctx.fill()
     }
   }
@@ -79,7 +81,7 @@ function render(offset){
   ctx.clearRect(-n,-n,2*n,2*n)
   ring(false)
   ctx.drawImage(globe,-n/2,-n/2)
-  ring(true)
+  ring(true,offset)
 }
 let last=-1,paused=false
 const pause=document.querySelector('#pause')

@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion:no-preference){
+  .intro .copy > * {animation: enter-copy .72s cubic-bezier(.2,.72,.22,1) backwards}
+  .intro .copy h1 {animation-delay:70ms}
+  .intro .summary {animation-delay:160ms}
+  .intro .explore {animation-delay:240ms}
+  #world {animation: planet-entry 1.65s cubic-bezier(.18,.68,.26,1) backwards}
+  .intro .scroll {animation: hint 1.7s 1s ease-in-out 3}
+  .intro:has(#pause[aria-pressed=true]) * {animation-play-state:paused}
+  .intro .copy:focus-within > * {animation:none}
+}
+@keyframes enter-copy {
+  from {opacity:.2;translate:0 16px}
+  to {opacity:1;translate:0 0}
+}
+@keyframes planet-entry {
+  from {opacity:.35;translate:5% 4%;scale:.94}
+  to {opacity:1;translate:0 0;scale:1}
+}
+@keyframes hint {50% {translate:0 7px}}
